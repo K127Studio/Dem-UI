@@ -1,7 +1,6 @@
 {
   "name": "@dem-ui/special-effects",
   "version": "0.1.0",
-  "private": true,
   "description": "WebGL effects and heroes. Each entry needs only its own renderer: three or ogl.",
   "author": "K127Studio <K127Studio@gmail.com>",
   "license": "MIT",
