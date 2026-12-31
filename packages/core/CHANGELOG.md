@@ -1,5 +1,11 @@
 # @dem-ui/core
 
+## 0.4.1
+
+### Patch Changes
+
+- 687ff0e: Add a README to each package, and the steps for working on a task to the guide.
+
 ## 0.4.0
 
 ### Minor Changes
