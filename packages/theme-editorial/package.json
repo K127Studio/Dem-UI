@@ -1,7 +1,6 @@
 {
   "name": "@dem-ui/theme-editorial",
   "version": "0.1.0",
-  "private": true,
   "description": "Dem UI theme: paper and ink, monumental serif headings, rules instead of boxes.",
   "author": "K127Studio <K127Studio@gmail.com>",
   "license": "MIT",
@@ -57,8 +56,8 @@
     "@fontsource-variable/fraunces": "^5.3.0",
     "@fontsource-variable/source-serif-4": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.3.0",
-    "@dem-ui/icons-lucide": "*",
-    "@dem-ui/theme-base": "*",
+    "@dem-ui/icons-lucide": "^0.1.0",
+    "@dem-ui/theme-base": "^0.1.0",
     "@fontsource/abril-fatface": "^5.3.0"
   },
   "devDependencies": {

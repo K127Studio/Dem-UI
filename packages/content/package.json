@@ -1,7 +1,6 @@
 {
   "name": "@dem-ui/content",
   "version": "0.3.0",
-  "private": true,
   "description": "What renders and edits a blog post: content modules, registry, renderer.",
   "author": "K127Studio <K127Studio@gmail.com>",
   "license": "MIT",
@@ -42,9 +41,9 @@
     "react-dom": "^19.0.0"
   },
   "dependencies": {
-    "@dem-ui/foundation": "*",
-    "@dem-ui/base": "*",
-    "@dem-ui/functional": "*"
+    "@dem-ui/foundation": "^0.3.0",
+    "@dem-ui/base": "^0.3.0",
+    "@dem-ui/functional": "^0.3.0"
   },
   "devDependencies": {
     "react": "^19.2.0",

@@ -27,7 +27,7 @@ export function findConfigFile(root: string): string | undefined {
 export function withDemUI(nextConfig: NextConfig = {}, { config, root = process.cwd() }: DemUIPluginOptions = {}): NextConfig {
   const file = config ?? findConfigFile(root);
   if (!file) {
-    console.warn(`[dem-ui] withDemUI found no ${CANDIDATES.join(" / ")} in ${root}. Create one with: npx dem-ui init`);
+    console.warn(`[dem-ui] withDemUI found no ${CANDIDATES.join(" / ")} in ${root}. Create one with: npx @dem-ui/cli init`);
     return nextConfig;
   }
   const absolute = resolve(root, file);

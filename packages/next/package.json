@@ -1,7 +1,6 @@
 {
   "name": "@dem-ui/next",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.2.0",
   "description": "Dem UI for Next.js: a provider already wired to next/link and next/image.",
   "author": "K127Studio <K127Studio@gmail.com>",
   "license": "MIT",
@@ -20,6 +19,7 @@
   ],
   "files": [
     "dist",
+    "docs",
     "styles.css"
   ],
   "exports": {
@@ -42,7 +42,7 @@
     "./styles.css": "./styles.css"
   },
   "scripts": {
-    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsup"
+    "build": "node -e \"const fs=require('fs');for(const d of ['dist','docs'])fs.rmSync(d,{recursive:true,force:true});fs.cpSync('../core/docs','docs',{recursive:true})\" && tsup"
   },
   "peerDependencies": {
     "next": ">=15.0.0",
@@ -50,8 +50,8 @@
     "react-dom": "^19.0.0"
   },
   "dependencies": {
-    "@dem-ui/core": "*",
-    "@dem-ui/foundation": "*"
+    "@dem-ui/core": "^0.4.0",
+    "@dem-ui/foundation": "^0.3.0"
   },
   "devDependencies": {
     "next": "^16.0.0",

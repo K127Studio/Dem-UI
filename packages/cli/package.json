@@ -1,7 +1,6 @@
 {
   "name": "@dem-ui/cli",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.2.0",
   "description": "Sets Dem UI up in a project: config file, stylesheet imports and the packages to install.",
   "author": "K127Studio <K127Studio@gmail.com>",
   "license": "MIT",
@@ -16,7 +15,7 @@
   },
   "type": "module",
   "bin": {
-    "dem-ui": "./dist/cli.js"
+    "dem-ui": "dist/cli.js"
   },
   "files": [
     "dist"

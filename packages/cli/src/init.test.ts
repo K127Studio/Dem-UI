@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { addCssImports, applyPlan, planInit } from "./init";
+import { addCssImports, applyPlan, detectTheme, planInit } from "./init";
 
 let cwd: string;
 const write = (path: string, content: string) => {
@@ -53,7 +53,7 @@ describe("planInit", () => {
     write("dem-ui.config.ts", "// mine");
     write("src/index.css", '@import "tailwindcss";\n@import "@dem-ui/core/styles.css";\n@import "@dem-ui/theme-base/theme.css";\n');
 
-    const plan = planInit({ cwd, theme: "base" });
+    const plan = planInit({ cwd, theme: "base", agents: false });
     expect(plan.files.map((file) => file.action)).toEqual(["skip", "skip"]);
     applyPlan(cwd, plan);
     expect(read("dem-ui.config.ts")).toBe("// mine");
@@ -65,9 +65,61 @@ describe("planInit", () => {
 
   it("explains the stylesheet when there is none", () => {
     write("package.json", "{}");
-    const plan = planInit({ cwd, theme: "base" });
+    const plan = planInit({ cwd, theme: "base", agents: false });
     expect(plan.files).toHaveLength(1);
     expect(plan.steps[0]).toContain('@import "@dem-ui/theme-base/theme.css";');
+  });
+});
+
+describe("detectTheme", () => {
+  it("prefers the theme of the config, then the only one installed", () => {
+    write("package.json", "{}");
+    expect(detectTheme(cwd)).toBeUndefined();
+    write("package.json", JSON.stringify({ dependencies: { "@dem-ui/theme-retro": "1.0.0" } }));
+    expect(detectTheme(cwd)).toBe("retro");
+    write("package.json", JSON.stringify({ dependencies: { "@dem-ui/theme-retro": "1.0.0", "@dem-ui/theme-glass": "1.0.0" } }));
+    expect(detectTheme(cwd)).toBeUndefined();
+    write("dem-ui.config.ts", 'import glass from "@dem-ui/theme-glass";');
+    expect(detectTheme(cwd)).toBe("glass");
+  });
+});
+
+describe("the AGENTS.md section", () => {
+  const init = (options = {}) => {
+    const plan = planInit({ cwd, theme: "base", ...options });
+    applyPlan(cwd, plan);
+    return plan;
+  };
+
+  it("creates AGENTS.md and a CLAUDE.md that imports it", () => {
+    write("package.json", JSON.stringify({ dependencies: { next: "16.0.0" } }));
+    init();
+    expect(read("AGENTS.md")).toContain("node_modules/@dem-ui/next/docs/index.md");
+    expect(read("CLAUDE.md")).toBe("@AGENTS.md\n");
+  });
+
+  it("keeps what the project wrote, and refreshes only its own section", () => {
+    write("package.json", "{}");
+    write("AGENTS.md", "# Mine\r\n\r\nRun the tests.\r\n");
+    init();
+    const first = read("AGENTS.md");
+    expect(first.startsWith("# Mine\r\n\r\nRun the tests.\r\n\r\n<!-- dem-ui:start -->\r\n")).toBe(true);
+    expect(first).toContain("node_modules/@dem-ui/core/docs/index.md");
+    expect(first.replace(/\r\n/g, "")).not.toContain("\n");
+    expect(init().files.find((file) => file.path === "AGENTS.md")?.action).toBe("skip");
+
+    write("AGENTS.md", `${first.replace("## Dem UI", "## Old")}\r\nAfter.\r\n`);
+    init();
+    expect(read("AGENTS.md")).toBe(`${first}\r\nAfter.\r\n`);
+  });
+
+  it("does not touch an existing CLAUDE.md, but says what to add", () => {
+    write("package.json", "{}");
+    write("CLAUDE.md", "# Mine\n");
+    expect(init().steps.join("\n")).toContain("add this line to CLAUDE.md:\n   @AGENTS.md");
+    expect(read("CLAUDE.md")).toBe("# Mine\n");
+    write("CLAUDE.md", "@AGENTS.md\n");
+    expect(init().steps.join("\n")).not.toContain("Claude Code");
   });
 });
 

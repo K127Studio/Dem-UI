@@ -69,6 +69,9 @@
       "@dem-ui/core": [
         "./packages/core/src/index.ts"
       ],
+      "@dem-ui/core/content/editors": [
+        "./packages/core/src/editors.ts"
+      ],
       "@dem-ui/special-effects/chrome-blob": [
         "./packages/special-effects/src/chrome-blob.tsx"
       ],
@@ -91,6 +94,7 @@
   },
   "include": [
     "packages/*/src",
+    "packages/core/examples",
     "apps/storybook/src",
     "apps/storybook/.storybook"
   ]

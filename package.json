@@ -53,6 +53,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "generate:tokens": "node scripts/generate-tokens.mjs",
+    "generate:docs": "node scripts/generate-docs.mjs",
     "check:packages": "node scripts/check-packages.mjs",
     "changeset": "changeset",
     "example:build:webpack": "npm run build:webpack -w @dem-ui/next-example"

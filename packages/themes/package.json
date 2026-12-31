@@ -1,7 +1,6 @@
 {
   "name": "@dem-ui/themes",
   "version": "0.1.0",
-  "private": true,
   "description": "Every Dem UI theme in one package.",
   "author": "K127Studio <K127Studio@gmail.com>",
   "license": "MIT",
@@ -39,12 +38,12 @@
     "@dem-ui/foundation": "^0.3.0"
   },
   "dependencies": {
-    "@dem-ui/theme-base": "*",
-    "@dem-ui/theme-neobrutalism": "*",
-    "@dem-ui/theme-industrial": "*",
-    "@dem-ui/theme-editorial": "*",
-    "@dem-ui/theme-glass": "*",
-    "@dem-ui/theme-retro": "*"
+    "@dem-ui/theme-base": "^0.1.0",
+    "@dem-ui/theme-neobrutalism": "^0.1.0",
+    "@dem-ui/theme-industrial": "^0.1.0",
+    "@dem-ui/theme-editorial": "^0.1.0",
+    "@dem-ui/theme-glass": "^0.1.0",
+    "@dem-ui/theme-retro": "^0.1.0"
   },
   "devDependencies": {
     "@dem-ui/foundation": "*"
