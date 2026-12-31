@@ -2,6 +2,14 @@
 
 React 19 components on Tailwind v4. Components read theme tokens, so one interface works in every theme.
 
+## Working on a task
+
+1. Find the components in [index.md](index.md) and read their pages. Start from the example when there is one.
+2. Check `dem-ui.config` for the project's theme, variants and default props.
+3. Write the interface with the rules below.
+4. Run the project's typecheck: a wrong prop name, token name or theme font is a type error.
+5. In development, read the console: messages that start with `[dem-ui]` say what to fix.
+
 ## Setup
 
 `npx @dem-ui/cli init --theme base` writes the config and the stylesheet imports, and prints the rest. By hand:

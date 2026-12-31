@@ -15,7 +15,7 @@
   },
   "type": "module",
   "bin": {
-    "dem-ui": "./dist/cli.js"
+    "dem-ui": "dist/cli.js"
   },
   "files": [
     "dist"
