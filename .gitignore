@@ -1,4 +1,6 @@
 node_modules
 dist
 storybook-static
+# Copied from packages/core/docs by the build
+packages/next/docs
 *.log

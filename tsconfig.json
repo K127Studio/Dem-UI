@@ -91,6 +91,7 @@
   },
   "include": [
     "packages/*/src",
+    "packages/core/examples",
     "apps/storybook/src",
     "apps/storybook/.storybook"
   ]

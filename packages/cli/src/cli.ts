@@ -1,18 +1,20 @@
 import { execSync } from "node:child_process";
 import { createInterface } from "node:readline/promises";
 import { parseArgs } from "node:util";
-import { applyPlan, planInit, THEMES, type Framework, type ThemeName } from "./init";
+import { applyPlan, detectTheme, planInit, THEMES, type Framework, type ThemeName } from "./init";
 
 const HELP = `Usage: dem-ui init [options]
 
-Creates dem-ui.config.ts, adds the Dem UI imports to your stylesheet and lists what is left.
+Creates dem-ui.config.ts, adds the Dem UI imports to your stylesheet, points coding agents to
+the docs from AGENTS.md and lists what is left.
 
 Options:
-  --theme <name>     ${THEMES.join(", ")}
+  --theme <name>     ${THEMES.join(", ")} (the one in use, if any)
   --framework <fw>   next or react (detected from package.json)
   --css <path>       the stylesheet that imports Tailwind (detected)
   --install          also installs the missing packages
   --force            replaces an existing config file
+  --no-agents        leaves AGENTS.md and CLAUDE.md alone
   --dry-run          shows the changes without writing them
   -h, --help         this text
 `;
@@ -38,6 +40,7 @@ async function main() {
       css: { type: "string" },
       install: { type: "boolean" },
       force: { type: "boolean" },
+      "no-agents": { type: "boolean" },
       "dry-run": { type: "boolean" },
       help: { type: "boolean", short: "h" },
     },
@@ -50,9 +53,9 @@ async function main() {
   if (values.framework !== undefined && values.framework !== "next" && values.framework !== "react") throw new Error("--framework is next or react.");
 
   const cwd = process.cwd();
-  const theme = values.theme ?? (await askTheme());
+  const theme = values.theme ?? detectTheme(cwd) ?? (await askTheme());
   const dryRun = values["dry-run"] ?? false;
-  const plan = planInit({ cwd, theme, framework: values.framework as Framework | undefined, css: values.css, force: values.force });
+  const plan = planInit({ cwd, theme, framework: values.framework as Framework | undefined, css: values.css, force: values.force, agents: !values["no-agents"] });
 
   console.log(`\nDem UI, ${theme} theme, ${plan.framework === "next" ? "Next.js" : "React"}:\n`);
   for (const file of plan.files) console.log(`  ${file.action.padEnd(6)} ${file.path}${file.reason ? `: ${file.reason}` : ""}`);

@@ -37,6 +37,6 @@ describe("withDemUI", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const config = { reactStrictMode: true };
     expect(withDemUI(config, { root })).toBe(config);
-    expect(warn.mock.calls[0][0]).toContain("npx dem-ui init");
+    expect(warn.mock.calls[0][0]).toContain("npx @dem-ui/cli init");
   });
 });

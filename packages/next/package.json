@@ -19,6 +19,7 @@
   ],
   "files": [
     "dist",
+    "docs",
     "styles.css"
   ],
   "exports": {
@@ -41,7 +42,7 @@
     "./styles.css": "./styles.css"
   },
   "scripts": {
-    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsup"
+    "build": "node -e \"const fs=require('fs');for(const d of ['dist','docs'])fs.rmSync(d,{recursive:true,force:true});fs.cpSync('../core/docs','docs',{recursive:true})\" && tsup"
   },
   "peerDependencies": {
     "next": ">=15.0.0",

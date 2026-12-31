@@ -9,7 +9,7 @@ Themeable React and Tailwind v4 component system. Write the interface once, then
 - **6 themes**: Base, Neobrutalism, Industrial, Editorial, Dark Glass, Retro
 - **Separate modules**: dark mode toggles, WebGL heroes
 
-> Status: early. The packages are not on npm yet (`private: true`). They run in Storybook and in the example Next.js app, not yet in a production site.
+> Status: early. The packages are on npm under `@dem-ui`. They run in Storybook and in the example Next.js app, not yet in a production site.
 
 ## Getting started
 
@@ -30,6 +30,7 @@ Storybook opens on http://localhost:6006 with every component, and a toolbar to 
 | `npm run check:themes` | Checks every theme's tokens and colour contrast |
 | `npm run check:packages` | Checks what each package would publish, after `npm run build` |
 | `npm run generate:tokens` | Regenerates the token types after a change to `tokens.json` |
+| `npm run generate:docs` | Regenerates the component docs after a change to props, recipes or examples |
 | `npx changeset` | Describes a change for the changelog and the next release |
 | `npm run example` | Starts the example Next.js app, after `npm run build` |
 | `npm run example:build` | Builds the example Next.js app |
@@ -42,7 +43,7 @@ Needs Node 22.12 or newer. With an older global Node, `npm install` silently ski
 |---|---|
 | `@dem-ui/core` | The wrapper: one install for foundation, base, functional, content and ui |
 | `@dem-ui/next` | `DemProvider`, already wired to `next/link` and `next/image`; `/server` (`getColorMode`), `/plugin` (`withDemUI`) |
-| `@dem-ui/cli` | `npx dem-ui init`: config file, stylesheet imports, install command |
+| `@dem-ui/cli` | `npx @dem-ui/cli init`: config file, stylesheet imports, install command |
 | `@dem-ui/foundation` | Themes, tokens, `UIProvider`, `useStyles`, icon contract, `cn` |
 | `@dem-ui/base` | The HTML elements as components, plus Button, Input, Select, Switch, Badge, Card |
 | `@dem-ui/functional` | Modal, Tabs, Accordion, ConfirmModal, DeleteButton, DataTable, ImageDropzone, lists and filters, LocaleSwitch, colour pickers |
@@ -54,6 +55,14 @@ Needs Node 22.12 or newer. With an older global Node, `npm install` silently ski
 | `@dem-ui/icons-lucide`, `@dem-ui/flags` | Icon set, round flags |
 
 Dependencies point one way: foundation, then base, then functional, then content and ui. All the default classes live in `packages/foundation/src/theme/recipes.ts`, so a theme can reach every component whichever packages an app installs.
+
+## Documentation and coding agents
+
+`packages/core/docs` documents every component: props, defaults, examples and usage rules. It ships inside `@dem-ui/core` and `@dem-ui/next`, so it always matches the installed version: start from `node_modules/@dem-ui/core/docs/index.md`.
+
+`npx @dem-ui/cli init` adds a short section to the project's `AGENTS.md` that sends Codex, Claude Code, Antigravity and other agents there (`--no-agents` skips it). To work on this repository, see [AGENTS.md](AGENTS.md).
+
+The pages are generated from the types, except `guide.md`. The examples in `packages/core/examples` are type-checked.
 
 ## HTML elements
 
@@ -120,7 +129,7 @@ For remote images, add the hosts to `images.remotePatterns` in `next.config`. Wi
 
 ## A config file
 
-Project settings can live in one file, as with `tailwind.config`. `npx dem-ui init` creates it, adds the stylesheet imports and prints the install command and the layout code (`--theme`, `--dry-run`, `--install`, `--force`). Or write it by hand and import it once in the layout:
+Project settings can live in one file, as with `tailwind.config`. `npx @dem-ui/cli init` creates it, adds the stylesheet imports and prints the install command and the layout code (`--theme`, `--dry-run`, `--install`, `--force`, `--no-agents`). Or write it by hand and import it once in the layout:
 
 ```ts
 // dem-ui.config.ts
