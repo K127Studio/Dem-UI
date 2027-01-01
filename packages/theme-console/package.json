@@ -1,0 +1,98 @@
+{
+  "name": "@dem-ui/theme-console",
+  "version": "0.1.0",
+  "description": "Dem UI theme: dense developer dashboard, hairlines, tabular figures, status dots, one teal signal colour.",
+  "author": "K127Studio <K127Studio@gmail.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/K127Studio/Dem-UI#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/K127Studio/Dem-UI.git",
+    "directory": "packages/theme-console"
+  },
+  "bugs": {
+    "url": "https://github.com/K127Studio/Dem-UI/issues"
+  },
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "fonts-alternatives.css",
+    "fonts.css",
+    "theme.css",
+    "tokens.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./tokens.css": "./tokens.css",
+    "./fonts.css": "./fonts.css",
+    "./fonts-alternatives.css": "./fonts-alternatives.css",
+    "./theme.css": "./theme.css"
+  },
+  "scripts": {
+    "build": "tsup"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "lucide-react": ">=0.544.0",
+    "@dem-ui/foundation": "^0.3.0",
+    "@fontsource/dm-mono": "^5.0.0",
+    "@fontsource/fira-code": "^5.0.0",
+    "@fontsource/geist-sans": "^5.0.0",
+    "@fontsource/inconsolata": "^5.0.0",
+    "@fontsource/jetbrains-mono": "^5.0.0",
+    "@fontsource/manrope": "^5.0.0",
+    "@fontsource/public-sans": "^5.0.0",
+    "@fontsource/roboto-mono": "^5.0.0",
+    "@fontsource/space-grotesk": "^5.0.0",
+    "@fontsource/work-sans": "^5.0.0"
+  },
+  "dependencies": {
+    "@dem-ui/icons-lucide": "^0.1.0",
+    "@dem-ui/theme-base": "^0.1.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@fontsource/ibm-plex-sans-condensed": "^5.3.0"
+  },
+  "devDependencies": {
+    "react": "^19.2.0",
+    "@dem-ui/foundation": "*"
+  },
+  "peerDependenciesMeta": {
+    "@fontsource/dm-mono": {
+      "optional": true
+    },
+    "@fontsource/fira-code": {
+      "optional": true
+    },
+    "@fontsource/geist-sans": {
+      "optional": true
+    },
+    "@fontsource/inconsolata": {
+      "optional": true
+    },
+    "@fontsource/jetbrains-mono": {
+      "optional": true
+    },
+    "@fontsource/manrope": {
+      "optional": true
+    },
+    "@fontsource/public-sans": {
+      "optional": true
+    },
+    "@fontsource/roboto-mono": {
+      "optional": true
+    },
+    "@fontsource/space-grotesk": {
+      "optional": true
+    },
+    "@fontsource/work-sans": {
+      "optional": true
+    }
+  }
+}

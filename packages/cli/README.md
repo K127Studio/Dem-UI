@@ -10,7 +10,7 @@ It creates `dem-ui.config`, adds the stylesheet imports, and points coding agent
 
 | Option | Effect |
 |---|---|
-| `--theme <name>` | `base`, `neobrutalism`, `industrial`, `editorial`, `glass` or `retro`. Without it, the theme in use, or a question |
+| `--theme <name>` | `base`, `neobrutalism`, `industrial`, `editorial`, `glass`, `retro`, `seventies`, `console` or `soft`. Without it, the theme in use, or a question |
 | `--framework <fw>` | `next` or `react`, detected when omitted |
 | `--css <path>` | The stylesheet that imports Tailwind, detected when omitted |
 | `--install` | Also installs the missing packages |

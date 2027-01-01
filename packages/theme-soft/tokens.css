@@ -1,0 +1,81 @@
+@source "./dist";
+
+@layer dem.theme {
+  [data-theme~="soft"] {
+    --ui-background: #e3f3ec;
+    --ui-surface: #ffffff;
+    --ui-surface-muted: #eef6f3;
+    --ui-foreground: #33304a;
+    --ui-foreground-muted: #625f7c;
+    --ui-border: #d3e6de;
+    --ui-border-strong: #82a396;
+    --ui-focus: #8b3f96;
+    --ui-overlay: rgb(70 60 100 / 0.45);
+
+    --ui-primary: #8b3f96;
+    --ui-on-primary: #ffffff;
+    --ui-secondary: #ffd9c4;
+    --ui-on-secondary: #5f2c17;
+    --ui-accent: #ffe48f;
+    --ui-on-accent: #4e3b00;
+    --ui-danger: #b8323f;
+    --ui-on-danger: #ffffff;
+    --ui-success: #19624a;
+    --ui-on-success: #ffffff;
+    --ui-warning: #875400;
+    --ui-on-warning: #ffffff;
+
+    --ui-radius-control: 1.25rem;
+    --ui-radius-card: 2rem;
+    --ui-radius-modal: 2.25rem;
+    --ui-radius-badge: 9999px;
+
+    --ui-shadow-control: none;
+    --ui-shadow-card: 0 20px 44px -20px rgb(58 130 105 / 0.35);
+    --ui-shadow-modal: 0 40px 90px -24px rgb(90 50 110 / 0.45);
+
+    --ui-font-display: "Fredoka Variable", ui-rounded, ui-sans-serif, sans-serif;
+    --ui-font-body: "Nunito Variable", ui-rounded, ui-sans-serif, sans-serif;
+    --ui-font-interactive: "Nunito Variable", ui-rounded, ui-sans-serif, sans-serif;
+    --ui-font-mono: "DM Mono", ui-monospace, monospace;
+
+    --ui-heading-weight: 500;
+    --ui-button-weight: 800;
+
+    --ui-border-width: 2px;
+    --ui-control-sm: 2.25rem;
+    --ui-control-md: 2.875rem;
+    --ui-control-lg: 3.5rem;
+
+    --ui-duration: 320ms;
+    --ui-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  [data-theme~="soft"][data-mode="dark"] {
+    --ui-background: #262339;
+    --ui-surface: #332f4b;
+    --ui-surface-muted: #413c5e;
+    --ui-foreground: #f6f2fb;
+    --ui-foreground-muted: #c3bcd9;
+    --ui-border: #4b4669;
+    --ui-border-strong: #8f88b3;
+    --ui-focus: #f0b5f5;
+    --ui-overlay: rgb(20 17 34 / 0.65);
+
+    --ui-primary: #eab0f0;
+    --ui-on-primary: #3c1443;
+    --ui-secondary: #ffc9ad;
+    --ui-on-secondary: #4d2110;
+    --ui-accent: #ffe08a;
+    --ui-on-accent: #443300;
+    --ui-danger: #ffa3a6;
+    --ui-on-danger: #460d14;
+    --ui-success: #93e0bf;
+    --ui-on-success: #063425;
+    --ui-warning: #ffd67f;
+    --ui-on-warning: #402900;
+
+    --ui-shadow-card: 0 20px 44px -20px rgb(10 6 24 / 0.6);
+    --ui-shadow-modal: 0 40px 90px -24px rgb(10 6 24 / 0.8);
+  }
+}

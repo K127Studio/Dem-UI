@@ -8,6 +8,9 @@
 @import "@dem-ui/theme-editorial/fonts-alternatives.css";
 @import "@dem-ui/theme-glass/fonts-alternatives.css";
 @import "@dem-ui/theme-retro/fonts-alternatives.css";
+@import "@dem-ui/theme-seventies/fonts-alternatives.css";
+@import "@dem-ui/theme-console/fonts-alternatives.css";
+@import "@dem-ui/theme-soft/fonts-alternatives.css";
 @import "@dem-ui/toggles/styles.css";
 
 @source "../src";
@@ -22,6 +25,9 @@
 @source "../../../packages/theme-editorial/src";
 @source "../../../packages/theme-glass/src";
 @source "../../../packages/theme-retro/src";
+@source "../../../packages/theme-seventies/src";
+@source "../../../packages/theme-console/src";
+@source "../../../packages/theme-soft/src";
 @source "../../../packages/toggle-seventies/src";
 @source "../../../packages/toggle-skeuomorphic/src";
 @source "../../../packages/special-effects/src";

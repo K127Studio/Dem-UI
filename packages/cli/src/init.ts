@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 
-export const THEMES = ["base", "neobrutalism", "industrial", "editorial", "glass", "retro"] as const;
+export const THEMES = ["base", "neobrutalism", "industrial", "editorial", "glass", "retro", "seventies", "console", "soft"] as const;
 export type ThemeName = (typeof THEMES)[number];
 export type Framework = "next" | "react";
 export type PackageManager = "npm" | "pnpm" | "yarn" | "bun";
@@ -95,14 +95,16 @@ export function detectCss(cwd: string): string | undefined {
 export function renderConfig(theme: ThemeName, framework: Framework): string {
   const from = framework === "next" ? "@dem-ui/next" : "@dem-ui/core";
   const provider = framework === "next" ? "DemProvider" : "UIProvider";
+  // `console` would hide the global of the same name in the whole file.
+  const local = theme === "console" ? "consoleTheme" : theme;
   return `// Dem UI settings, passed to the provider: <${provider} config={config}>.
 // "use client" lets components such as icons or a router Link reach the provider.
 "use client";
 import { defineConfig } from "${from}";
-import ${theme} from "@dem-ui/theme-${theme}";
+import ${local} from "@dem-ui/theme-${theme}";
 
 export default defineConfig({
-  theme: ${theme},
+  theme: ${local},
   // mode: "dark",
   // fonts: { primary: "...", secondary: "..." },
   // tokens: { primary: "#924044", "radius-control": "4px" },

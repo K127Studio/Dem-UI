@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 const pkg = (path: string) => fileURLToPath(new URL(`../../../packages/${path}`, import.meta.url));
 
-const THEMES = ["base", "neobrutalism", "industrial", "editorial", "glass", "retro"];
+const THEMES = ["base", "neobrutalism", "industrial", "editorial", "glass", "retro", "seventies", "console", "soft"];
 
 const config: StorybookConfig = {
   stories: ["../src/**/*.stories.@(ts|tsx)"],
