@@ -1,5 +1,11 @@
 # @dem-ui/cli
 
+## 0.3.0
+
+### Minor Changes
+
+- 0c0c994: `init --theme` accepts the new themes `seventies`, `console` and `soft`.
+
 ## 0.2.1
 
 ### Patch Changes

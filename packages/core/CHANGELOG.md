@@ -1,5 +1,11 @@
 # @dem-ui/core
 
+## 0.4.2
+
+### Patch Changes
+
+- 0c0c994: List the Seventies, Console and Soft themes in the guide.
+
 ## 0.4.1
 
 ### Patch Changes
