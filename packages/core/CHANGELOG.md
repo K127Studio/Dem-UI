@@ -1,5 +1,11 @@
 # @dem-ui/core
 
+## 0.4.2
+
+### Patch Changes
+
+- 0c0c994: Add three themes: Seventies, Console and Soft. `init --theme` accepts them. In `@dem-ui/themes`, Console is exported as `consoleTheme`, and as `themes.console`.
+
 ## 0.4.1
 
 ### Patch Changes
