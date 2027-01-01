@@ -1,6 +1,6 @@
 {
   "name": "@dem-ui/core",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "The whole of Dem UI in one package: foundation, base, functional, content and ui.",
   "author": "K127Studio <K127Studio@gmail.com>",
   "license": "MIT",
