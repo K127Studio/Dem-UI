@@ -1,5 +1,13 @@
 # @dem-ui/next
 
+## 0.2.1
+
+### Patch Changes
+
+- 687ff0e: Add a README to each package, and the steps for working on a task to the guide.
+- Updated dependencies [687ff0e]
+  - @dem-ui/core@0.4.1
+
 ## 0.2.0
 
 ### Minor Changes
