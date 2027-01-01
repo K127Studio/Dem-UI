@@ -1,0 +1,79 @@
+@source "./dist";
+
+@layer dem.theme {
+  [data-theme~="console"] {
+    --ui-background: #eef1f3;
+    --ui-surface: #ffffff;
+    --ui-surface-muted: #e6eaed;
+    --ui-foreground: #17212b;
+    --ui-foreground-muted: #53616e;
+    --ui-border: #d2d9de;
+    --ui-border-strong: #87939d;
+    --ui-focus: #00757a;
+    --ui-overlay: rgb(23 33 43 / 0.5);
+
+    --ui-primary: #00696e;
+    --ui-on-primary: #ffffff;
+    --ui-secondary: #dbe2e6;
+    --ui-on-secondary: #17212b;
+    --ui-accent: #c6ecec;
+    --ui-on-accent: #00464a;
+    --ui-danger: #b42335;
+    --ui-on-danger: #ffffff;
+    --ui-success: #1c6b3c;
+    --ui-on-success: #ffffff;
+    --ui-warning: #8a5300;
+    --ui-on-warning: #ffffff;
+
+    --ui-radius-control: 4px;
+    --ui-radius-card: 6px;
+    --ui-radius-modal: 8px;
+    --ui-radius-badge: 4px;
+
+    --ui-shadow-control: none;
+    --ui-shadow-card: none;
+    --ui-shadow-modal: 0 0 0 1px rgb(23 33 43 / 0.08), 0 16px 40px rgb(23 33 43 / 0.22);
+
+    --ui-font-display: "IBM Plex Sans Condensed", ui-sans-serif, sans-serif;
+    --ui-font-body: "IBM Plex Sans", ui-sans-serif, sans-serif;
+    --ui-font-interactive: "IBM Plex Sans", ui-sans-serif, sans-serif;
+    --ui-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+    --ui-heading-weight: 600;
+    --ui-button-weight: 500;
+
+    --ui-control-sm: 1.625rem;
+    --ui-control-md: 1.875rem;
+    --ui-control-lg: 2.25rem;
+
+    --ui-duration: 90ms;
+    --ui-ease: linear;
+  }
+
+  [data-theme~="console"][data-mode="dark"] {
+    --ui-background: #141c23;
+    --ui-surface: #1b252e;
+    --ui-surface-muted: #26323c;
+    --ui-foreground: #e4eaee;
+    --ui-foreground-muted: #9dacb8;
+    --ui-border: #33414d;
+    --ui-border-strong: #6c7d8b;
+    --ui-focus: #5fd0d2;
+    --ui-overlay: rgb(8 12 16 / 0.7);
+
+    --ui-primary: #5fd0d2;
+    --ui-on-primary: #08272a;
+    --ui-secondary: #33414d;
+    --ui-on-secondary: #e4eaee;
+    --ui-accent: #17494d;
+    --ui-on-accent: #b9f0f0;
+    --ui-danger: #ff8d93;
+    --ui-on-danger: #2b0a0e;
+    --ui-success: #7ed39b;
+    --ui-on-success: #08240f;
+    --ui-warning: #f1bd62;
+    --ui-on-warning: #2a1a00;
+
+    --ui-shadow-modal: 0 0 0 1px rgb(255 255 255 / 0.08), 0 16px 40px rgb(0 0 0 / 0.5);
+  }
+}

@@ -30,6 +30,15 @@
       "@dem-ui/theme-retro": [
         "./packages/theme-retro/src/index.ts"
       ],
+      "@dem-ui/theme-seventies": [
+        "./packages/theme-seventies/src/index.ts"
+      ],
+      "@dem-ui/theme-console": [
+        "./packages/theme-console/src/index.ts"
+      ],
+      "@dem-ui/theme-soft": [
+        "./packages/theme-soft/src/index.ts"
+      ],
       "@dem-ui/toggle-seventies": [
         "./packages/toggle-seventies/src/index.tsx"
       ],

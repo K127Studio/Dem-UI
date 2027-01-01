@@ -43,7 +43,10 @@
     "@dem-ui/theme-industrial": "^0.1.0",
     "@dem-ui/theme-editorial": "^0.1.0",
     "@dem-ui/theme-glass": "^0.1.0",
-    "@dem-ui/theme-retro": "^0.1.0"
+    "@dem-ui/theme-retro": "^0.1.0",
+    "@dem-ui/theme-seventies": "^0.1.0",
+    "@dem-ui/theme-console": "^0.1.0",
+    "@dem-ui/theme-soft": "^0.1.0"
   },
   "devDependencies": {
     "@dem-ui/foundation": "*"

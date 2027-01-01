@@ -37,7 +37,7 @@ import config from "./dem-ui.config";
 <UIProvider config={config} isPage Link={RouterLink}>{children}</UIProvider>
 ```
 
-Themes: `base`, `neobrutalism`, `industrial`, `editorial`, `glass`, `retro`, each in `@dem-ui/theme-<name>`.
+Themes: `base`, `neobrutalism`, `industrial`, `editorial`, `glass`, `retro`, `seventies`, `console`, `soft`, each in `@dem-ui/theme-<name>`.
 
 In a Next.js project import components from `@dem-ui/core`, and only `DemProvider` and `defineConfig` from `@dem-ui/next`. With pnpm, `@dem-ui/core` has to be a dependency of the project too.
 

@@ -7,7 +7,7 @@ Themeable React and Tailwind v4 component system, built coding agents first: Cod
 - **Functional components**: Modal, Tabs, DataTable, filters, uploads with image optimization, colour pickers
 - **Content modules** to render and edit blog posts from stored JSON
 - **Admin UI**: shell, forms, login
-- **6 themes**: Base, Neobrutalism, Industrial, Editorial, Dark Glass, Retro
+- **9 themes**: Base, Neobrutalism, Industrial, Editorial, Dark Glass, Retro, Seventies, Console, Soft
 - **Separate modules**: dark mode toggles, WebGL heroes
 
 > Status: early. The packages are on npm under `@dem-ui`. They run in Storybook and in the example Next.js app, not yet in a production site.
@@ -81,7 +81,7 @@ Needs Node 22.12 or newer. With an older global Node, `npm install` silently ski
 | `@dem-ui/content` | What renders a blog post: content modules, registry, renderer; `/editors` to edit them |
 | `@dem-ui/ui` | Composed interfaces: AdminShell, forms, LoginForm |
 | `@dem-ui/special-effects` | WebGL heroes: `/chrome-blob` needs `three`, `/grainient` needs `ogl`. Outside the wrapper |
-| `@dem-ui/theme-*`, `@dem-ui/themes` | Base, Neobrutalism, Industrial, Editorial, Dark Glass, Retro, and all of them together |
+| `@dem-ui/theme-*`, `@dem-ui/themes` | Base, Neobrutalism, Industrial, Editorial, Dark Glass, Retro, Seventies, Console, Soft, and all of them together |
 | `@dem-ui/toggle-*`, `@dem-ui/toggles` | Dark mode toggles, one by one or together |
 | `@dem-ui/icons-lucide`, `@dem-ui/flags` | Icon set, round flags |
 

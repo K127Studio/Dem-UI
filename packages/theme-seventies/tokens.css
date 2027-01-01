@@ -1,0 +1,103 @@
+@source "./dist";
+
+@layer dem.theme {
+  [data-theme~="seventies"] {
+    --ui-background: #f3dfb4;
+    --ui-surface: #fff4d9;
+    --ui-surface-muted: #ecd09a;
+    --ui-foreground: #3b1d0e;
+    --ui-foreground-muted: #6b432b;
+    --ui-border: #d3ad72;
+    --ui-border-strong: #8a5a3a;
+    --ui-focus: #55601a;
+    --ui-overlay: rgb(59 29 14 / 0.65);
+
+    --ui-primary: #b5420a;
+    --ui-on-primary: #fff4d9;
+    --ui-secondary: #5a2e18;
+    --ui-on-secondary: #ffe7b3;
+    --ui-accent: #e5a11c;
+    --ui-on-accent: #3b1d0e;
+    --ui-danger: #9c1f1f;
+    --ui-on-danger: #fff4d9;
+    --ui-success: #55601a;
+    --ui-on-success: #fff4d9;
+    --ui-warning: #875200;
+    --ui-on-warning: #fff4d9;
+
+    --ui-radius-control: 0.875rem;
+    --ui-radius-card: 1.75rem;
+    --ui-radius-modal: 2rem;
+    --ui-radius-badge: 9999px;
+
+    --ui-shadow-control: none;
+    --ui-shadow-card: none;
+    --ui-shadow-modal: 0 30px 60px -20px rgb(59 29 14 / 0.55);
+
+    --ui-font-display: "Caprasimo", "Cooper Black", Georgia, serif;
+    --ui-font-body: "Outfit Variable", ui-sans-serif, sans-serif;
+    --ui-font-interactive: "Outfit Variable", ui-sans-serif, sans-serif;
+    --ui-font-mono: "DM Mono", ui-monospace, monospace;
+
+    --ui-heading-weight: 400;
+    --ui-heading-tracking: -0.02em;
+    --ui-button-weight: 600;
+    --ui-button-tracking: 0.01em;
+
+    --ui-border-width: 2px;
+    --ui-control-sm: 2.25rem;
+    --ui-control-md: 2.75rem;
+    --ui-control-lg: 3.25rem;
+
+    --ui-duration: 260ms;
+    --ui-ease: cubic-bezier(0.3, 0.9, 0.3, 1);
+
+    /* Supergraphic rings in the corner, close to the background so text stays readable on them. */
+    --ui-page-image: radial-gradient(
+      circle at 100% 0,
+      #f3dfb4 0 9rem,
+      #e9bd74 9rem 12rem,
+      #f3dfb4 12rem 12.5rem,
+      #eec98a 12.5rem 15.5rem,
+      #f3dfb4 15.5rem 16rem,
+      #f0d5a0 16rem 19rem,
+      transparent 19rem
+    );
+  }
+
+  [data-theme~="seventies"][data-mode="dark"] {
+    --ui-background: #24120a;
+    --ui-surface: #341c10;
+    --ui-surface-muted: #4a2a19;
+    --ui-foreground: #fbe8c3;
+    --ui-foreground-muted: #d3ad86;
+    --ui-border: #633d26;
+    --ui-border-strong: #a8744d;
+    --ui-focus: #f0b63a;
+    --ui-overlay: rgb(15 7 3 / 0.75);
+
+    --ui-primary: #f5842b;
+    --ui-on-primary: #24120a;
+    --ui-secondary: #6f3a1e;
+    --ui-on-secondary: #ffe7b3;
+    --ui-accent: #f0b63a;
+    --ui-on-accent: #24120a;
+    --ui-danger: #ff8a73;
+    --ui-on-danger: #24120a;
+    --ui-success: #bcc55c;
+    --ui-on-success: #24120a;
+    --ui-warning: #f0b63a;
+    --ui-on-warning: #24120a;
+
+    --ui-page-image: radial-gradient(
+      circle at 100% 0,
+      #24120a 0 9rem,
+      #4f2811 9rem 12rem,
+      #24120a 12rem 12.5rem,
+      #40200f 12.5rem 15.5rem,
+      #24120a 15.5rem 16rem,
+      #32190c 16rem 19rem,
+      transparent 19rem
+    );
+  }
+}

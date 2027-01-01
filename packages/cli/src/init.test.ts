@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { addCssImports, applyPlan, detectTheme, planInit } from "./init";
+import { addCssImports, applyPlan, detectTheme, planInit, renderConfig } from "./init";
 
 let cwd: string;
 const write = (path: string, content: string) => {
@@ -46,6 +46,12 @@ describe("planInit", () => {
     expect(plan.install).toBe("npm install @dem-ui/theme-retro");
     expect(read("dem-ui.config.js")).toContain('from "@dem-ui/core"');
     expect(read("src/index.css")).toContain('@import "@dem-ui/core/styles.css";');
+  });
+
+  it("does not hide the console global in the config", () => {
+    const config = renderConfig("console", "next");
+    expect(config).toContain('import consoleTheme from "@dem-ui/theme-console"');
+    expect(config).toContain("theme: consoleTheme,");
   });
 
   it("keeps an existing config unless forced, and does not import twice", () => {
